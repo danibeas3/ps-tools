@@ -328,8 +328,8 @@ svg {
    ========================================================================== */
 
 .hub-main {
-  padding-top: 38px;
-  padding-bottom: 56px;
+  padding-top: 22px;
+  padding-bottom: 48px;
 }
 
 .hero-stage {
@@ -341,20 +341,20 @@ svg {
   justify-content: space-between;
   -webkit-flex-wrap: wrap;
   flex-wrap: wrap;
-  margin-bottom: 34px;
+  margin-bottom: 22px;
 }
 
 .hero-copy {
   -webkit-flex: 1 1 520px;
   flex: 1 1 520px;
-  padding-right: 28px;
-  margin-bottom: 20px;
+  padding-right: 24px;
+  margin-bottom: 12px;
 }
 
 .hero-copy h1 {
-  margin: 0 0 14px;
+  margin: 0 0 8px;
   font-family: 'Chakra Petch', 'Segoe UI', Arial, sans-serif;
-  font-size: 46px;
+  font-size: 38px;
   font-weight: 700;
   line-height: 1.06;
   letter-spacing: -0.025em;
@@ -362,15 +362,71 @@ svg {
 }
 
 .hero-lead {
-  margin: 0 0 18px;
+  margin: 0 0 14px;
   max-width: 62ch;
-  font-size: 18px;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.5;
   color: #b8c9e3;
 }
 
 .hero-lead strong {
   color: #f1f6ff;
+}
+
+.hero-actions-row {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+}
+
+.hero-primary-btn {
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-align-items: center;
+  align-items: center;
+  min-height: 48px;
+  padding: 10px 18px;
+  margin: 0 12px 8px 0;
+  font-family: 'Exo 2', 'Segoe UI', Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+  background: #0070d1;
+  border: 1px solid #38e8ff;
+  border-radius: 10px;
+  box-shadow: 0 10px 24px -10px rgba(0, 112, 209, 0.7);
+  transition: background-color 0.16s ease, transform 0.12s ease;
+}
+
+.hero-primary-btn:hover {
+  background: #0b84ea;
+}
+
+.ps-x-badge {
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-right: 9px;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1;
+  color: #031224;
+  background: #38e8ff;
+  border-radius: 50%;
+}
+
+.hero-primary-btn > span:last-child {
+  margin-left: 8px;
 }
 
 .ps-symbols {
@@ -379,6 +435,7 @@ svg {
   -webkit-align-items: center;
   align-items: center;
   padding: 6px 14px;
+  margin-bottom: 8px;
   background: rgba(13, 26, 51, 0.85);
   border: 1px solid #233c69;
   border-radius: 999px;
@@ -413,7 +470,7 @@ svg {
   background: linear-gradient(155deg, rgba(16, 34, 68, 0.94) 0%, rgba(8, 18, 38, 0.96) 100%);
   border: 1px solid #2c528e;
   border-radius: 16px;
-  padding: 20px 22px;
+  padding: 15px 18px;
   box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.7);
 }
 
@@ -494,7 +551,7 @@ svg {
   align-items: center;
   -webkit-justify-content: space-between;
   justify-content: space-between;
-  margin-bottom: 24px;
+  margin-bottom: 14px;
 }
 
 .search-wrap {
@@ -683,8 +740,8 @@ svg {
   align-items: center;
   -webkit-justify-content: space-between;
   justify-content: space-between;
-  min-height: 146px;
-  padding: 20px 20px 18px;
+  min-height: 112px;
+  padding: 14px 18px 12px;
   border-bottom: 1px solid #223b66;
 }
 
@@ -730,7 +787,7 @@ svg {
   flex-direction: column;
   -webkit-flex: 1 1 auto;
   flex: 1 1 auto;
-  padding: 20px 22px 22px;
+  padding: 14px 18px 16px;
 }
 
 .tile-meta {
@@ -742,7 +799,7 @@ svg {
   justify-content: space-between;
   -webkit-flex-wrap: wrap;
   flex-wrap: wrap;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .console-tag {
@@ -785,9 +842,9 @@ svg {
 }
 
 .tile-desc {
-  margin: 0 0 16px;
-  font-size: 15px;
-  line-height: 1.55;
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.48;
   color: #b8c9e3;
 }
 
@@ -797,7 +854,7 @@ svg {
   -webkit-flex-wrap: wrap;
   flex-wrap: wrap;
   list-style: none;
-  margin: 0 0 18px;
+  margin: 0 0 12px;
   padding: 0;
 }
 
@@ -1032,11 +1089,53 @@ svg {
     padding: 20px;
   }
 
+  .hero-primary-btn {
+    width: 100%;
+    margin-right: 0;
+    -webkit-justify-content: center;
+    justify-content: center;
+  }
+
   .quick-banner-btn {
     width: 100%;
     -webkit-justify-content: center;
     justify-content: center;
   }
+}
+
+/* ==========================================================================
+   Modo Consola PlayStation 4 (auto-activado por User-Agent)
+   Ahorra RAM/GPU de WebKit y optimiza lectura/foco para DualShock 4 en TV
+   ========================================================================== */
+
+body.is-ps4 {
+  font-size: 18px;
+}
+
+body.is-ps4 .hub-header {
+  position: relative;
+  top: 0;
+  background: #061024;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+body.is-ps4 .tool-tile::after {
+  display: none;
+}
+
+body.is-ps4 .search-wrap {
+  display: none;
+}
+
+body.is-ps4 :focus {
+  outline: 4px solid #38e8ff;
+  outline-offset: 4px;
+}
+
+body.is-ps4 :focus-visible {
+  outline: 4px solid #38e8ff;
+  outline-offset: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -2,6 +2,7 @@
 (function () {
   var SOUND_KEY = 'ps_tools_sfx_enabled';
   var FX_KEY = 'ps_tools_fx_enabled';
+  var FILTER_KEY = 'ps_tools_ps4_filter_v1';
 
   var hostsGrid = document.getElementById('hosts-grid');
   var legacyGrid = document.getElementById('legacy-grid');
@@ -11,10 +12,12 @@
   var emptyState = document.getElementById('empty-state');
   var emptyShowLegacy = document.getElementById('empty-show-legacy');
   var hostCount = document.getElementById('host-count');
+  var resetFilterBtn = document.getElementById('reset-filter-btn');
   var exactSelect = document.getElementById('fw-exact');
   var proToggle = document.getElementById('pro-toggle');
   var rangeBtns = document.querySelectorAll('.range-pill');
   var copyBtns = document.querySelectorAll('.copy-btn');
+  var faqTriggers = document.querySelectorAll('.faq-trigger');
   var creditsChips = document.getElementById('credits-chips');
 
   var deviceBanner = document.getElementById('device-banner');
@@ -28,12 +31,18 @@
   var exactFw = 'all';
   var proOnly = false;
   var legacyOpen = false;
+  var hasSavedFilter = false;
 
   var audioCtx = null;
   var sfxEnabled = true;
-  var fxEnabled = true;
+  var isPs4 = (navigator.userAgent || '').indexOf('PlayStation 4') !== -1;
+  var fxEnabled = !isPs4;
   var reducedMotion = false;
   var rafId = null;
+
+  if (isPs4 && document.body.className.indexOf('is-ps4') === -1) {
+    document.body.className = (document.body.className + ' is-ps4').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+  }
 
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     reducedMotion = true;
@@ -48,8 +57,30 @@
     if (savedFx !== null) {
       fxEnabled = savedFx === 'true';
     }
+    var savedFilterRaw = localStorage.getItem(FILTER_KEY);
+    if (savedFilterRaw) {
+      var parsed = JSON.parse(savedFilterRaw);
+      if (parsed && typeof parsed === 'object') {
+        activeRange = parsed.range || 'all';
+        exactFw = parsed.exact || 'all';
+        proOnly = !!parsed.proOnly;
+        hasSavedFilter = true;
+      }
+    }
   } catch (err) {
     /* Ignorar restricciones de almacenamiento */
+  }
+
+  function saveFilterState() {
+    try {
+      localStorage.setItem(FILTER_KEY, JSON.stringify({
+        range: activeRange,
+        exact: exactFw,
+        proOnly: proOnly
+      }));
+    } catch (err) {
+      /* Ignorar restricciones de almacenamiento */
+    }
   }
 
   function playTone(freq, duration, peakGain) {
@@ -154,7 +185,7 @@
       '<p class="host-note">' + escapeHtml(host.note) + '</p>' +
       '<p class="host-url">' + escapeHtml(host.url) + '</p>' +
       '<div class="host-footer">' +
-      '<span>ABRIR HOST</span>' +
+      '<span class="host-launch-label"><span class="ps-x-badge" aria-hidden="true">×</span><span>LANZAR HOST</span></span>' +
       '<span class="host-arrow" aria-hidden="true">→</span>' +
       '</div>' +
       '</a>'
@@ -222,6 +253,11 @@
         : ('Mostrar hosts clásicos y alternativos (+' + legacyMatches + ')');
     }
 
+    if (resetFilterBtn) {
+      var hasActiveFilter = (activeRange !== 'all') || (exactFw !== 'all') || proOnly;
+      resetFilterBtn.className = hasActiveFilter ? 'reset-filter-btn' : 'reset-filter-btn is-hidden';
+    }
+
     if (hostCount) {
       var filterDesc = '';
       if (exactFw !== 'all') {
@@ -285,9 +321,11 @@
         deviceStatus.textContent = 'PS4 DETECTADA · FIRMWARE ' + fw;
       }
       if (deviceText) {
-        deviceText.textContent = 'Hemos detectado tu consola y filtrado los hosts compatibles automáticamente. Comprueba siempre la versión exacta en Ajustes → Sistema.';
+        deviceText.textContent = hasSavedFilter
+          ? 'Modo consola activo · Restaurado tu último filtro guardado.'
+          : 'Modo consola activo · Filtrado automáticamente según tu versión.';
       }
-      if (exactSelect) {
+      if (!hasSavedFilter && exactSelect) {
         var found = false;
         var i;
         for (i = 0; i < exactSelect.options.length; i++) {
@@ -324,6 +362,17 @@
     } else if (deviceStatus) {
       deviceStatus.textContent = 'PLAYSTATION 4 DETECTADA';
     }
+  }
+
+  function applySavedFilterUi() {
+    if (exactSelect) {
+      exactSelect.value = exactFw;
+    }
+    if (proToggle) {
+      proToggle.className = proOnly ? 'pro-toggle-btn is-active' : 'pro-toggle-btn';
+      proToggle.setAttribute('aria-pressed', proOnly ? 'true' : 'false');
+    }
+    syncRangeButtons();
   }
 
   /* Copiar DNS con fallback compatible con PS4 / navegadores antiguos */
@@ -452,6 +501,7 @@
         if (exactSelect) {
           exactSelect.value = 'all';
         }
+        saveFilterState();
         syncRangeButtons();
         playTone(760, 0.055, 0.035);
         renderHosts();
@@ -463,6 +513,7 @@
     exactSelect.addEventListener('change', function () {
       exactFw = exactSelect.value;
       activeRange = 'all';
+      saveFilterState();
       syncRangeButtons();
       playTone(820, 0.06, 0.035);
       renderHosts();
@@ -472,11 +523,44 @@
   if (proToggle) {
     proToggle.addEventListener('click', function () {
       proOnly = !proOnly;
+      saveFilterState();
       proToggle.className = proOnly ? 'pro-toggle-btn is-active' : 'pro-toggle-btn';
       proToggle.setAttribute('aria-pressed', proOnly ? 'true' : 'false');
       playTone(proOnly ? 880 : 620, 0.06, 0.035);
       renderHosts();
     });
+  }
+
+  if (resetFilterBtn) {
+    resetFilterBtn.addEventListener('click', function () {
+      activeRange = 'all';
+      exactFw = 'all';
+      proOnly = false;
+      saveFilterState();
+      applySavedFilterUi();
+      playTone(680, 0.06, 0.035);
+      renderHosts();
+    });
+  }
+
+  for (i = 0; i < faqTriggers.length; i++) {
+    (function (btn) {
+      btn.addEventListener('click', function () {
+        var targetId = btn.getAttribute('aria-controls');
+        var panel = targetId ? document.getElementById(targetId) : null;
+        var icon = btn.querySelector('.faq-icon');
+        var expanded = btn.getAttribute('aria-expanded') === 'true';
+        var nextState = !expanded;
+        btn.setAttribute('aria-expanded', nextState ? 'true' : 'false');
+        if (panel) {
+          panel.className = nextState ? 'faq-body' : 'faq-body is-hidden';
+        }
+        if (icon) {
+          icon.textContent = nextState ? '−' : '+';
+        }
+        playTone(nextState ? 800 : 640, 0.05, 0.03);
+      });
+    })(faqTriggers[i]);
   }
 
   if (legacyToggle) {
@@ -535,8 +619,8 @@
   window.addEventListener('resize', resizeCanvas);
 
   detectPs4();
+  applySavedFilterUi();
   syncSoundBtn();
-  syncRangeButtons();
   renderHosts();
   renderCredits();
   syncFxBtn();

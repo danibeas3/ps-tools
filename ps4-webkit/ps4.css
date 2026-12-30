@@ -178,8 +178,8 @@ a {
   justify-content: space-between;
   -webkit-flex-wrap: wrap;
   flex-wrap: wrap;
-  padding-top: 12px;
-  padding-bottom: 12px;
+  padding-top: 8px;
+  padding-bottom: 8px;
 }
 
 .header-left {
@@ -328,8 +328,8 @@ a {
    ========================================================================== */
 
 .main-content {
-  padding-top: 34px;
-  padding-bottom: 56px;
+  padding-top: 14px;
+  padding-bottom: 48px;
 }
 
 .hero {
@@ -341,31 +341,31 @@ a {
   justify-content: space-between;
   -webkit-flex-wrap: wrap;
   flex-wrap: wrap;
-  margin-bottom: 36px;
+  margin-bottom: 10px;
 }
 
 .hero-copy {
-  -webkit-flex: 1 1 560px;
-  flex: 1 1 560px;
-  padding-right: 28px;
-  margin-bottom: 20px;
+  -webkit-flex: 1 1 520px;
+  flex: 1 1 520px;
+  padding-right: 24px;
+  margin-bottom: 6px;
 }
 
 .hero-copy h1 {
-  margin: 0 0 14px;
+  margin: 0 0 4px;
   font-family: 'Chakra Petch', 'Segoe UI', Arial, sans-serif;
-  font-size: 46px;
+  font-size: 32px;
   font-weight: 700;
-  line-height: 1.07;
+  line-height: 1.06;
   letter-spacing: -0.025em;
   color: #f1f6ff;
 }
 
 .hero-lead {
-  margin: 0 0 22px;
+  margin: 0;
   max-width: 62ch;
-  font-size: 18px;
-  line-height: 1.6;
+  font-size: 15px;
+  line-height: 1.4;
   color: #c2d4ed;
 }
 
@@ -373,71 +373,83 @@ a {
   color: #ffffff;
 }
 
-.hero-cta-row {
+.quick-strip {
   display: -webkit-flex;
   display: flex;
   -webkit-flex-wrap: wrap;
   flex-wrap: wrap;
-  -webkit-align-items: center;
-  align-items: center;
+  margin: 0 -6px 12px;
 }
 
-.btn-primary,
-.btn-secondary {
+.quick-step {
+  -webkit-flex: 1 1 220px;
+  flex: 1 1 220px;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 12px;
+  margin: 0 6px 6px;
+  font-size: 14px;
+  color: #dce9fa;
+  text-decoration: none;
+  background: #0a1833;
+  border: 1px solid #264578;
+  border-radius: 9px;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.quick-step:hover {
+  background: #122952;
+  border-color: #38e8ff;
+}
+
+.quick-step-active {
+  background: #0f2954;
+  border-color: #1c92ff;
+}
+
+.quick-step-num {
   display: -webkit-inline-flex;
   display: inline-flex;
   -webkit-align-items: center;
   align-items: center;
   -webkit-justify-content: center;
   justify-content: center;
-  min-height: 54px;
-  padding: 13px 22px;
-  margin: 0 12px 10px 0;
-  font-family: 'Exo 2', 'Segoe UI', Arial, sans-serif;
-  font-size: 17px;
+  width: 24px;
+  height: 24px;
+  margin-right: 10px;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 13px;
   font-weight: 700;
-  text-decoration: none;
-  border-radius: 11px;
-  cursor: pointer;
-  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+  color: #031224;
+  background: #38e8ff;
+  border-radius: 50%;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
 }
 
-.btn-primary {
+.quick-step-body strong {
   color: #ffffff;
-  background: #0070d1;
-  border: 1px solid #38e8ff;
-  box-shadow: 0 12px 26px -10px rgba(0, 112, 209, 0.65);
-}
-
-.btn-primary svg {
-  margin-left: 8px;
-}
-
-.btn-primary:hover {
-  background: #0d85ec;
-}
-
-.btn-secondary {
-  color: #e4f0ff;
-  background: #0f2040;
-  border: 1px solid #3b69ad;
-}
-
-.btn-secondary:hover {
-  background: #183261;
-  border-color: #38e8ff;
 }
 
 .device-banner {
-  -webkit-flex: 0 1 400px;
-  flex: 0 1 400px;
+  -webkit-flex: 0 1 390px;
+  flex: 0 1 390px;
   width: 100%;
-  padding: 22px 24px;
+  padding: 11px 16px;
+  margin-bottom: 6px;
   background: #0a1833;
   background: linear-gradient(155deg, rgba(16, 36, 72, 0.96) 0%, rgba(7, 17, 36, 0.98) 100%);
   border: 1px solid #2e5999;
-  border-radius: 16px;
-  box-shadow: 0 18px 36px -16px rgba(0, 0, 0, 0.8);
+  border-radius: 12px;
+  box-shadow: 0 14px 28px -16px rgba(0, 0, 0, 0.8);
+}
+
+.device-dns-inline {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  color: #52f0ff;
 }
 
 .device-banner.is-ps4-live {
@@ -509,8 +521,8 @@ a {
    ========================================================================== */
 
 .section-block {
-  margin-bottom: 44px;
-  padding-top: 8px;
+  margin-bottom: 40px;
+  padding-top: 2px;
 }
 
 .section-head {
@@ -522,13 +534,13 @@ a {
   justify-content: space-between;
   -webkit-flex-wrap: wrap;
   flex-wrap: wrap;
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
 
 .section-head h2 {
-  margin: 0 0 4px;
+  margin: 0 0 2px;
   font-family: 'Chakra Petch', 'Segoe UI', Arial, sans-serif;
-  font-size: 32px;
+  font-size: 28px;
   font-weight: 700;
   line-height: 1.15;
   color: #f1f6ff;
@@ -538,6 +550,81 @@ a {
   margin: 0;
   font-size: 16px;
   color: #b4c8e4;
+}
+
+.host-count-row {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+}
+
+.reset-filter-btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  margin: 4px 0 4px 12px;
+  font-family: 'Exo 2', 'Segoe UI', Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffdd85;
+  background: rgba(255, 184, 0, 0.14);
+  border: 1px solid rgba(255, 184, 0, 0.5);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.reset-filter-btn:hover {
+  background: rgba(255, 184, 0, 0.25);
+  border-color: #ffd15c;
+}
+
+.back-to-hosts {
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-align-items: center;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #38e8ff;
+  text-decoration: none;
+  background: #0d2142;
+  border: 1px solid #2e5c9e;
+  border-radius: 9px;
+}
+
+.back-to-hosts:hover {
+  background: #143263;
+  border-color: #38e8ff;
+}
+
+.btn-secondary {
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 12px 20px;
+  font-family: 'Exo 2', 'Segoe UI', Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #e4f0ff;
+  text-decoration: none;
+  background: #0f2040;
+  border: 1px solid #3b69ad;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background: #183261;
+  border-color: #38e8ff;
 }
 
 /* ==========================================================================
@@ -595,11 +682,11 @@ a {
   justify-content: space-between;
   -webkit-flex-wrap: wrap;
   flex-wrap: wrap;
-  padding: 16px 18px 10px;
-  margin-bottom: 14px;
+  padding: 12px 14px 6px;
+  margin-bottom: 10px;
   background: #0a162e;
   border: 1px solid #244070;
-  border-radius: 14px;
+  border-radius: 12px;
 }
 
 .range-pills {
@@ -613,16 +700,16 @@ a {
 }
 
 .range-pill {
-  min-height: 46px;
-  padding: 9px 14px;
-  margin: 0 8px 8px 0;
+  min-height: 40px;
+  padding: 6px 12px;
+  margin: 0 6px 6px 0;
   font-family: 'Exo 2', 'Segoe UI', Arial, sans-serif;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   color: #d6e6fa;
   background: #102140;
   border: 1px solid #2f518c;
-  border-radius: 9px;
+  border-radius: 8px;
   cursor: pointer;
   transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
 }
@@ -669,8 +756,8 @@ a {
 }
 
 .same-tab-hint {
-  margin: 0 0 18px;
-  font-size: 15px;
+  margin: 0 0 12px;
+  font-size: 14px;
   color: #b4c8e4;
 }
 
@@ -707,14 +794,14 @@ a {
   -webkit-flex-direction: column;
   flex-direction: column;
   width: 48%;
-  margin: 0 1% 20px;
-  padding: 22px 24px 22px;
+  margin: 0 1% 16px;
+  padding: 16px 20px 16px;
   text-decoration: none;
   background: #0b1831;
   background: linear-gradient(168deg, #112447 0%, #081326 100%);
   border: 1px solid #2b4d85;
   border-top: 4px solid #38e8ff;
-  border-radius: 15px;
+  border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 18px 34px -18px rgba(0, 0, 0, 0.85);
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease, box-shadow 0.2s ease;
@@ -851,8 +938,8 @@ a {
   display: inline-block;
   -webkit-align-self: flex-start;
   align-self: flex-start;
-  padding: 5px 10px;
-  margin-bottom: 14px;
+  padding: 4px 10px;
+  margin-bottom: 10px;
   font-family: 'JetBrains Mono', Consolas, monospace;
   font-size: 13px;
   font-weight: 700;
@@ -890,14 +977,14 @@ a {
 }
 
 .host-note {
-  margin: 0 0 14px;
+  margin: 0 0 8px;
   font-size: 15px;
-  line-height: 1.5;
+  line-height: 1.45;
   color: #bfd1ea;
 }
 
 .host-url {
-  margin: 0 0 18px;
+  margin: 0 0 10px;
   font-family: 'JetBrains Mono', Consolas, monospace;
   font-size: 12px;
   color: #93abc9;
@@ -906,7 +993,7 @@ a {
 
 .host-footer {
   margin-top: auto;
-  padding-top: 14px;
+  padding-top: 10px;
   border-top: 1px solid rgba(147, 171, 201, 0.22);
   display: -webkit-flex;
   display: flex;
@@ -917,6 +1004,42 @@ a {
   font-size: 16px;
   font-weight: 700;
   color: #38e8ff;
+}
+
+.host-launch-label {
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-align-items: center;
+  align-items: center;
+}
+
+.ps-x-badge {
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-right: 9px;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1;
+  color: #031224;
+  background: #38e8ff;
+  border-radius: 50%;
+}
+
+.host-card-gold .ps-x-badge {
+  background: #ffd15c;
+  color: #1f1400;
+}
+
+.host-card-pro .ps-x-badge {
+  background: #b4a9ff;
+  color: #110c30;
 }
 
 .host-card-gold .host-footer {
@@ -1229,7 +1352,61 @@ a {
 }
 
 /* ==========================================================================
-   FAQ
+   Barra de atajos DualShock 4
+   ========================================================================== */
+
+.ds4-bar {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  padding: 14px 18px 8px;
+  margin-bottom: 18px;
+  background: #0a1a36;
+  border: 1px solid #2b4f8c;
+  border-radius: 12px;
+}
+
+.ds4-bar-title {
+  margin: 0 14px 8px 0;
+  font-family: 'Chakra Petch', 'Segoe UI', Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #38e8ff;
+}
+
+.ds4-chip {
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-align-items: center;
+  align-items: center;
+  margin: 0 14px 8px 0;
+  font-size: 15px;
+  color: #dce9fa;
+}
+
+.ds4-key {
+  display: inline-block;
+  padding: 3px 9px;
+  margin-right: 7px;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 6px;
+  border: 1px solid #446ba8;
+  background: #10254a;
+  color: #ffffff;
+}
+
+.ds4-x { border-color: #5eb0ff; color: #8bc7ff; }
+.ds4-o { border-color: #ff6ea8; color: #ffa0c6; }
+.ds4-opt { border-color: #38e8ff; color: #7ff0ff; }
+.ds4-trig { border-color: #2ee69f; color: #7ff5c7; }
+
+/* ==========================================================================
+   FAQ accesible compatible con cualquier WebKit de PS4
    ========================================================================== */
 
 .faq-list {
@@ -1247,42 +1424,50 @@ a {
   overflow: hidden;
 }
 
-.faq-item summary {
-  padding: 18px 22px;
+.faq-trigger {
+  width: 100%;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  min-height: 58px;
+  padding: 16px 22px;
+  text-align: left;
+  font-family: 'Exo 2', 'Segoe UI', Arial, sans-serif;
   font-size: 18px;
   font-weight: 700;
   color: #f1f6ff;
+  background: transparent;
+  border: none;
   cursor: pointer;
-  list-style: none;
 }
 
-.faq-item summary::-webkit-details-marker {
-  display: none;
-}
-
-.faq-item summary::before {
-  content: "+ ";
-  color: #38e8ff;
-  font-family: 'JetBrains Mono', Consolas, monospace;
-  margin-right: 6px;
-}
-
-.faq-item[open] summary::before {
-  content: "− ";
-}
-
-.faq-item summary:hover {
+.faq-trigger:hover {
   background: #12264a;
 }
 
-.faq-item p {
+.faq-icon {
+  margin-left: 14px;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 22px;
+  font-weight: 700;
+  color: #38e8ff;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}
+
+.faq-body {
+  border-top: 1px solid rgba(147, 171, 201, 0.16);
+}
+
+.faq-body p {
   margin: 0;
-  padding: 0 22px 18px;
+  padding: 14px 22px 18px;
   font-size: 16px;
   line-height: 1.6;
   color: #c2d4ed;
-  border-top: 1px solid rgba(147, 171, 201, 0.16);
-  padding-top: 14px;
 }
 
 /* ==========================================================================
@@ -1515,6 +1700,45 @@ a {
     -webkit-flex: 1 1 auto;
     flex: 1 1 auto;
   }
+}
+
+/* ==========================================================================
+   Modo Consola PlayStation 4 (auto-activado por User-Agent)
+   Ahorra RAM/GPU de WebKit y optimiza lectura/foco para DualShock 4 en TV
+   ========================================================================== */
+
+body.is-ps4 {
+  font-size: 18px;
+}
+
+body.is-ps4 .site-header {
+  position: relative;
+  top: 0;
+  background: #061024;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+body.is-ps4 .host-card::after {
+  display: none;
+}
+
+body.is-ps4 .copy-btn {
+  display: none;
+}
+
+body.is-ps4 .dns-ip {
+  font-size: 36px;
+}
+
+body.is-ps4 :focus {
+  outline: 4px solid #38e8ff;
+  outline-offset: 4px;
+}
+
+body.is-ps4 :focus-visible {
+  outline: 4px solid #38e8ff;
+  outline-offset: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {

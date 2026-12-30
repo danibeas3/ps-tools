@@ -16,9 +16,14 @@
   var activeFilter = 'all';
   var audioCtx = null;
   var sfxEnabled = true;
-  var fxEnabled = true;
+  var isPs4 = (navigator.userAgent || '').indexOf('PlayStation 4') !== -1;
+  var fxEnabled = !isPs4;
   var reducedMotion = false;
   var rafId = null;
+
+  if (isPs4 && document.body.className.indexOf('is-ps4') === -1) {
+    document.body.className = (document.body.className + ' is-ps4').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+  }
 
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     reducedMotion = true;
@@ -217,6 +222,7 @@
 
       var actionHtml = isReady
         ? '<a href="' + escapeHtml(tool.href) + '" class="launch-link">' +
+          '<span class="ps-x-badge" aria-hidden="true">×</span>' +
           '<span>Abrir herramienta</span>' +
           '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">' +
           '<path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'

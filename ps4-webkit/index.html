@@ -70,22 +70,13 @@
   </header>
 
   <main class="container main-content">
-    <!-- Hero -->
-    <section class="hero">
+    <!-- Hero compacto orientado a TV y mando PS4 -->
+    <section class="hero hero-compact">
       <div class="hero-copy">
-        <h1 tabindex="-1">Libera tu PS4 con WebKit de forma clara y rápida</h1>
+        <h1 tabindex="-1">Libera tu PS4 con WebKit</h1>
         <p class="hero-lead">
-          Todos los hosts actualizados de la comunidad PlayStation 4 (desde <strong>FW 4.50</strong> hasta <strong>14.05</strong>), ordenados por versión, con guía DNS e instrucciones paso a paso listas para leer en tu televisor.
+          Hosts GoldHEN actualizados (<strong>FW 4.50 – 14.05</strong>). Todo en una pantalla, pensado para el mando DualShock 4.
         </p>
-        <div class="hero-cta-row">
-          <a href="#hosts" class="btn-primary">
-            <span>Elegir mi firmware y lanzar host</span>
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-              <path d="M12 5v14M6 13l6 6 6-6"/>
-            </svg>
-          </a>
-          <a href="#dns" class="btn-secondary">Configurar DNS primero</a>
-        </div>
       </div>
 
       <aside class="device-banner" id="device-banner" aria-live="polite">
@@ -94,19 +85,36 @@
           <span class="device-status" id="device-status">LISTO PARA PS4 · FW 4.50–14.05</span>
         </div>
         <p class="device-text" id="device-text">
-          ¿Estás en PC o móvil? Abre en el navegador de tu PlayStation 4 la dirección:
+          DNS rápido: <strong class="device-dns-inline">62.210.38.117</strong> / <strong class="device-dns-inline">0.0.0.0</strong>
         </p>
         <div class="device-url">pstools.daniruiz.com/ps4-webkit/</div>
-        <p class="device-meta">Última sincronización del directorio: 30/12/2026 · Fuente: NovaXVerse</p>
       </aside>
     </section>
+
+    <div class="quick-strip" role="navigation" aria-label="Pasos rápidos">
+      <a href="#dns" class="quick-step">
+        <span class="quick-step-num">1</span>
+        <span class="quick-step-body"><strong>DNS:</strong> 62.210.38.117 · 0.0.0.0</span>
+      </a>
+      <a href="#hosts" class="quick-step quick-step-active">
+        <span class="quick-step-num">2</span>
+        <span class="quick-step-body"><strong>Elige tu firmware</strong> abajo</span>
+      </a>
+      <a href="#guia" class="quick-step">
+        <span class="quick-step-num">3</span>
+        <span class="quick-step-body"><strong>Pulsa el host</strong> y espera GoldHEN</span>
+      </a>
+    </div>
 
     <!-- Sección Principal: Hosts WebKit -->
     <section id="hosts" class="section-block" aria-labelledby="hosts-heading">
       <div class="section-head">
-        <div>
+        <div class="hosts-head-info">
           <h2 id="hosts-heading">Central de Hosts WebKit</h2>
-          <p class="section-desc" id="host-count" aria-live="polite">Cargando hosts compatibles...</p>
+          <div class="host-count-row">
+            <p class="section-desc" id="host-count" aria-live="polite">Cargando hosts compatibles...</p>
+            <button type="button" id="reset-filter-btn" class="reset-filter-btn is-hidden">Restablecer filtro (ver todos)</button>
+          </div>
         </div>
         <div class="model-filter">
           <button type="button" id="pro-toggle" class="pro-toggle-btn" aria-pressed="false">
@@ -194,6 +202,7 @@
           <h2 id="dns-heading">Configura la DNS de tu PS4 antes de empezar</h2>
           <p class="section-desc">Imprescindible para bloquear actualizaciones accidentales de Sony mientras cargas el host.</p>
         </div>
+        <a href="#hosts" class="back-to-hosts">↑ Volver a los hosts</a>
       </div>
 
       <div class="dns-cards">
@@ -261,6 +270,15 @@
           <h2 id="guide-heading">Instrucciones paso a paso</h2>
           <p class="section-desc">Sigue este orden exacto cada vez que enciendas la consola para lograr la mayor estabilidad.</p>
         </div>
+        <a href="#hosts" class="back-to-hosts">↑ Volver a los hosts</a>
+      </div>
+
+      <div class="ds4-bar" aria-label="Atajos útiles con el mando DualShock 4">
+        <span class="ds4-bar-title">Atajos con el mando:</span>
+        <div class="ds4-chip"><span class="ds4-key ds4-x">×</span><span>Pulsar o lanzar host</span></div>
+        <div class="ds4-chip"><span class="ds4-key ds4-o">○</span><span>Volver atrás</span></div>
+        <div class="ds4-chip"><span class="ds4-key ds4-opt">OPTIONS</span><span>Marcador / borrar cookies</span></div>
+        <div class="ds4-chip"><span class="ds4-key ds4-trig">R2 / L2</span><span>Zoom en la TV</span></div>
       </div>
 
       <ol class="steps-grid">
@@ -299,25 +317,46 @@
           <h2 id="faq-heading">Preguntas frecuentes</h2>
           <p class="section-desc">Soluciones rápidas para los avisos más habituales en PS4.</p>
         </div>
+        <a href="#hosts" class="back-to-hosts">↑ Volver a los hosts</a>
       </div>
 
       <div class="faq-list">
-        <details class="faq-item">
-          <summary>Me sale «No hay suficiente memoria libre del sistema»</summary>
-          <p>Es parte normal del funcionamiento del exploit WebKit en PS4. Pulsa <strong>OK</strong> o <strong>×</strong> y espera unos segundos; si se cierra la página, limpia cookies/datos de sitios web desde <strong>OPTIONS → Configuración</strong> e inténtalo de nuevo.</p>
-        </details>
-        <details class="faq-item">
-          <summary>¿Tengo que repetir el proceso cada vez que enciendo la PS4?</summary>
-          <p>El exploit es temporal (vive en la memoria RAM). Si apagas completamente la consola deberás lanzarlo otra vez. Para evitarlo, puedes usar el <strong>Modo Reposo</strong> (<em>Ajustes → Ajustes de ahorro de energía → Establecer funciones disponibles en modo de reposo → Mantener suspendida la aplicación</em>).</p>
-        </details>
-        <details class="faq-item">
-          <summary>¿Cuál es la diferencia entre los hosts normales y los de PS4 Pro?</summary>
-          <p>Los hosts etiquetados como <strong>PS4 PRO</strong> (B33 GoldHEN y Sploit-Arch) llevan compilaciones pensadas específicamente para consolas PS4 Pro (serie CUH-7000). Si tienes una PS4 Fat o Slim, utiliza los hosts estándar como <strong>GamerReady</strong>, <strong>GamerHack</strong>, <strong>WebKitty</strong> o <strong>Mansoor0x</strong>.</p>
-        </details>
-        <details class="faq-item">
-          <summary>¿Cómo guardo esta página para entrar rápido desde el mando?</summary>
-          <p>En el navegador de tu PS4, pulsa el botón <strong>OPTIONS</strong> y elige <strong>Añadir a marcadores</strong>. Así no tendrás que volver a escribir la dirección tras cada reinicio.</p>
-        </details>
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a1">
+            <span>Me sale «No hay suficiente memoria libre del sistema»</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div id="faq-a1" class="faq-body is-hidden">
+            <p>Es parte normal del funcionamiento del exploit WebKit en PS4. Pulsa <strong>OK</strong> o <strong>×</strong> y espera unos segundos; si se cierra la página, limpia cookies/datos de sitios web desde <strong>OPTIONS → Configuración</strong> e inténtalo de nuevo.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a2">
+            <span>¿Tengo que repetir el proceso cada vez que enciendo la PS4?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div id="faq-a2" class="faq-body is-hidden">
+            <p>El exploit es temporal (vive en la memoria RAM). Si apagas completamente la consola deberás lanzarlo otra vez. Para evitarlo, puedes usar el <strong>Modo Reposo</strong> (<em>Ajustes → Ajustes de ahorro de energía → Establecer funciones disponibles en modo de reposo → Mantener suspendida la aplicación</em>).</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a3">
+            <span>¿Cuál es la diferencia entre los hosts normales y los de PS4 Pro?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div id="faq-a3" class="faq-body is-hidden">
+            <p>Los hosts etiquetados como <strong>PS4 PRO</strong> (B33 GoldHEN y Sploit-Arch) llevan compilaciones pensadas específicamente para consolas PS4 Pro (serie CUH-7000). Si tienes una PS4 Fat o Slim, utiliza los hosts estándar como <strong>GamerReady</strong>, <strong>GamerHack</strong>, <strong>WebKitty</strong> o <strong>Mansoor0x</strong>.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a4">
+            <span>¿Cómo guardo esta página para entrar rápido desde el mando?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div id="faq-a4" class="faq-body is-hidden">
+            <p>En el navegador de tu PS4, pulsa el botón <strong>OPTIONS</strong> y elige <strong>Añadir a marcadores</strong>. Así no tendrás que volver a escribir la dirección tras cada reinicio.</p>
+          </div>
+        </div>
       </div>
     </section>
 
