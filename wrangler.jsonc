@@ -1,0 +1,13 @@
+{
+  "name": "ps-tools",
+  "compatibility_date": "2026-12-30",
+  "assets": {
+    "directory": "."
+  },
+  "routes": [
+    {
+      "pattern": "pstools.daniruiz.com",
+      "custom_domain": true
+    }
+  ]
+}

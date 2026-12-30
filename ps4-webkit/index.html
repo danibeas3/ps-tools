@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PS4 WebKit Central — psTools · DR Tutoriales</title>
+  <meta name="description" content="Directorio actualizado de hosts WebKit y GoldHEN para PlayStation 4 (FW 4.50 a 14.05). Guía DNS clara, instrucciones paso a paso y compatibilidad real con el navegador de PS4.">
+  <meta name="theme-color" content="#0070d1">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230070d1'/%3E%3Cpath d='M18 46V18h14a10 10 0 0 1 0 20h-8v8h-6zm6-14h8a4 4 0 0 0 0-8h-8v8z' fill='%23ffffff'/%3E%3Ccircle cx='46' cy='42' r='4' fill='%2338e8ff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Exo+2:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ps4.css">
+</head>
+<body>
+  <a href="#hosts" class="skip-link">Saltar a los hosts WebKit</a>
+
+  <canvas id="xmb-canvas" class="xmb-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-aurora" aria-hidden="true"></div>
+  <div class="ps-lightbar" aria-hidden="true"><span class="ps-lightbar-beam"></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="../index.html" class="back-btn" aria-label="Volver a psTools">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+            <path d="M19 12H5M11 18l-6-6 6-6"/>
+          </svg>
+          <span>psTools</span>
+        </a>
+        <div class="header-title-wrap">
+          <span class="header-brand">PS4 <span class="accent-cyan">WebKit</span> Central</span>
+        </div>
+      </div>
+
+      <nav class="quick-nav" aria-label="Secciones de la guía">
+        <a href="#hosts">Hosts</a>
+        <a href="#dns">DNS</a>
+        <a href="#guia">Guía</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-controls">
+        <a href="https://www.youtube.com/@danibeas3" target="_blank" rel="noopener noreferrer" class="hdr-yt">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.5 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+          </svg>
+          <span>YouTube</span>
+        </a>
+        <button type="button" id="fx-toggle" class="tool-toggle" aria-pressed="true" title="Activar o pausar ondas XMB animadas">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M2 12c2.5-5 5-5 7.5 0s5 5 7.5 0 3.5-3 5 0"/>
+          </svg>
+          <span>Efectos</span>
+        </button>
+        <button type="button" id="sound-toggle" class="tool-toggle" aria-pressed="true" title="Activar o silenciar sonidos estilo XMB">
+          <svg class="sfx-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+            <path d="M19 5a9 9 0 0 1 0 14"/>
+          </svg>
+          <svg class="sfx-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <path d="M22 9l-6 6M16 9l6 6"/>
+          </svg>
+          <span>SFX</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-copy">
+        <h1 tabindex="-1">Libera tu PS4 con WebKit de forma clara y rápida</h1>
+        <p class="hero-lead">
+          Todos los hosts actualizados de la comunidad PlayStation 4 (desde <strong>FW 4.50</strong> hasta <strong>14.05</strong>), ordenados por versión, con guía DNS e instrucciones paso a paso listas para leer en tu televisor.
+        </p>
+        <div class="hero-cta-row">
+          <a href="#hosts" class="btn-primary">
+            <span>Elegir mi firmware y lanzar host</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path d="M12 5v14M6 13l6 6 6-6"/>
+            </svg>
+          </a>
+          <a href="#dns" class="btn-secondary">Configurar DNS primero</a>
+        </div>
+      </div>
+
+      <aside class="device-banner" id="device-banner" aria-live="polite">
+        <div class="device-head">
+          <span class="device-led" id="device-led" aria-hidden="true"></span>
+          <span class="device-status" id="device-status">LISTO PARA PS4 · FW 4.50–14.05</span>
+        </div>
+        <p class="device-text" id="device-text">
+          ¿Estás en PC o móvil? Abre en el navegador de tu PlayStation 4 la dirección:
+        </p>
+        <div class="device-url">pstools.daniruiz.com/ps4-webkit/</div>
+        <p class="device-meta">Última sincronización del directorio: 30/12/2026 · Fuente: NovaXVerse</p>
+      </aside>
+    </section>
+
+    <!-- Sección Principal: Hosts WebKit -->
+    <section id="hosts" class="section-block" aria-labelledby="hosts-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="hosts-heading">Central de Hosts WebKit</h2>
+          <p class="section-desc" id="host-count" aria-live="polite">Cargando hosts compatibles...</p>
+        </div>
+        <div class="model-filter">
+          <button type="button" id="pro-toggle" class="pro-toggle-btn" aria-pressed="false">
+            <span class="pro-dot" aria-hidden="true"></span>
+            <span>Solo PS4 Pro</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="range-pills" role="group" aria-label="Filtro rápido por rango de firmware">
+          <button type="button" class="range-pill is-active" data-range="all" aria-pressed="true">Todos</button>
+          <button type="button" class="range-pill" data-range="4.50-6.72" aria-pressed="false">4.50 – 6.72</button>
+          <button type="button" class="range-pill" data-range="7.00-9.00" aria-pressed="false">7.00 – 9.00</button>
+          <button type="button" class="range-pill" data-range="9.00-11.02" aria-pressed="false">9.00 – 11.02</button>
+          <button type="button" class="range-pill" data-range="11.50-13.00" aria-pressed="false">11.50 – 13.00</button>
+          <button type="button" class="range-pill" data-range="13.02-13.52" aria-pressed="false">13.02 – 13.52</button>
+          <button type="button" class="range-pill" data-range="14.00-14.02" aria-pressed="false">14.00 – 14.02</button>
+          <button type="button" class="range-pill" data-range="14.04-14.04" aria-pressed="false">14.04</button>
+          <button type="button" class="range-pill" data-range="14.05-14.05" aria-pressed="false">14.05</button>
+        </div>
+
+        <div class="exact-fw-wrap">
+          <label for="fw-exact">Firmware exacto:</label>
+          <select id="fw-exact">
+            <option value="all">Cualquier versión</option>
+            <option value="4.50">4.50</option>
+            <option value="5.05">5.05</option>
+            <option value="6.72">6.72</option>
+            <option value="7.02">7.02</option>
+            <option value="7.55">7.55</option>
+            <option value="9.00">9.00</option>
+            <option value="9.60">9.60</option>
+            <option value="10.01">10.01</option>
+            <option value="11.00">11.00</option>
+            <option value="11.02">11.02</option>
+            <option value="11.50">11.50</option>
+            <option value="12.00">12.00</option>
+            <option value="12.50">12.50</option>
+            <option value="13.00">13.00</option>
+            <option value="13.02">13.02</option>
+            <option value="13.50">13.50</option>
+            <option value="13.52">13.52</option>
+            <option value="14.00">14.00</option>
+            <option value="14.02">14.02</option>
+            <option value="14.04">14.04</option>
+            <option value="14.05">14.05</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="same-tab-hint">
+        Los hosts se abren en esta misma pestaña para no saturar la memoria del navegador de PS4. Usa el botón <strong>Atrás</strong> o <strong>○</strong> del mando para volver aquí.
+      </p>
+
+      <div id="hosts-grid" class="hosts-grid" aria-live="polite"></div>
+
+      <div id="empty-state" class="empty-state is-hidden">
+        <p>No hay hosts activos que coincidan con el filtro seleccionado.</p>
+        <button type="button" id="empty-show-legacy" class="btn-secondary">Ver también hosts clásicos y alternativos</button>
+      </div>
+
+      <!-- Desplegable Hosts Clásicos / Alternativos -->
+      <div class="legacy-box">
+        <button type="button" id="legacy-toggle" class="legacy-toggle" aria-expanded="false" aria-controls="legacy-panel">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+          <span id="legacy-toggle-text">Mostrar hosts clásicos y alternativos (+8)</span>
+        </button>
+
+        <div id="legacy-panel" class="legacy-panel is-hidden">
+          <p class="legacy-note">
+            Hosts de respaldo y versiones anteriores. Úsalos si ninguno de los hosts principales carga correctamente en tu consola o si buscas una compilación concreta (como CSSFontFace o HEN v2.2).
+          </p>
+          <div id="legacy-grid" class="hosts-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección DNS -->
+    <section id="dns" class="section-block dns-panel" aria-labelledby="dns-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="dns-heading">Configura la DNS de tu PS4 antes de empezar</h2>
+          <p class="section-desc">Imprescindible para bloquear actualizaciones accidentales de Sony mientras cargas el host.</p>
+        </div>
+      </div>
+
+      <div class="dns-cards">
+        <div class="dns-card">
+          <div class="dns-card-label">DNS Primario</div>
+          <div class="dns-card-row">
+            <code class="dns-ip" id="dns-primary-val">62.210.38.117</code>
+            <button type="button" class="copy-btn" data-copy="62.210.38.117">
+              <span class="copy-text">Copiar</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="dns-card">
+          <div class="dns-card-label">DNS Secundario</div>
+          <div class="dns-card-row">
+            <code class="dns-ip" id="dns-secondary-val">0.0.0.0</code>
+            <button type="button" class="copy-btn" data-copy="0.0.0.0">
+              <span class="copy-text">Copiar</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dns-route-box">
+        <h3 class="dns-route-title">Ruta exacta en el menú de PS4</h3>
+        <div class="route-chips">
+          <span class="route-chip">Ajustes</span>
+          <span class="route-arrow" aria-hidden="true">→</span>
+          <span class="route-chip">Red</span>
+          <span class="route-arrow" aria-hidden="true">→</span>
+          <span class="route-chip">Configurar conexión a Internet</span>
+          <span class="route-arrow" aria-hidden="true">→</span>
+          <span class="route-chip">Wi-Fi o Cable LAN</span>
+          <span class="route-arrow" aria-hidden="true">→</span>
+          <span class="route-chip">Personalizada</span>
+          <span class="route-arrow" aria-hidden="true">→</span>
+          <span class="route-chip">IP: Automático</span>
+          <span class="route-arrow" aria-hidden="true">→</span>
+          <span class="route-chip">DHCP: No especificar</span>
+          <span class="route-arrow" aria-hidden="true">→</span>
+          <span class="route-chip route-chip-accent">DNS: Manual</span>
+          <span class="route-arrow" aria-hidden="true">→</span>
+          <span class="route-chip">MTU: Automático</span>
+          <span class="route-arrow" aria-hidden="true">→</span>
+          <span class="route-chip">Proxy: No usar</span>
+        </div>
+      </div>
+
+      <div class="dns-warning" role="note">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M12 3l10 18H2L12 3z"/>
+          <path d="M12 10v4M12 18h.01"/>
+        </svg>
+        <p>
+          <strong>Importante:</strong> introduce estos valores únicamente en <em>DNS primario</em> y <em>DNS secundario</em> (nunca en Dirección IP, Máscara ni Gateway). Además, desactiva <strong>Ajustes → Sistema → Descargas automáticas</strong> para evitar descargas de firmware.
+        </p>
+      </div>
+    </section>
+
+    <!-- Sección Guía paso a paso -->
+    <section id="guia" class="section-block" aria-labelledby="guide-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="guide-heading">Instrucciones paso a paso</h2>
+          <p class="section-desc">Sigue este orden exacto cada vez que enciendas la consola para lograr la mayor estabilidad.</p>
+        </div>
+      </div>
+
+      <ol class="steps-grid">
+        <li class="step-card">
+          <span class="step-num">01</span>
+          <h3>Configura la DNS y bloquea actualizaciones</h3>
+          <p>Aplica la DNS <strong>62.210.38.117</strong> / <strong>0.0.0.0</strong> y desmarca las descargas automáticas en <em>Ajustes → Sistema → Descargas automáticas</em>.</p>
+        </li>
+        <li class="step-card">
+          <span class="step-num">02</span>
+          <h3>Comprueba tu firmware y limpia el navegador</h3>
+          <p>Mira tu versión en <em>Ajustes → Sistema → Información del sistema</em>. Si antes falló algún intento, pulsa <strong>OPTIONS</strong> en el navegador y borra cookies y datos de sitios web.</p>
+        </li>
+        <li class="step-card">
+          <span class="step-num">03</span>
+          <h3>Elige tu firmware y abre un host</h3>
+          <p>Pulsa en el host compatible. El exploit WebKit se lanzará automáticamente. Si aparece <em>«No hay suficiente memoria libre del sistema»</em>, pulsa <strong>OK</strong> y espera.</p>
+        </li>
+        <li class="step-card">
+          <span class="step-num">04</span>
+          <h3>Espera la notificación de GoldHEN</h3>
+          <p>Cuando finalice, verás el aviso de <strong>GoldHEN cargado</strong> en la esquina superior izquierda y aparecerá la nueva sección <em>GoldHEN</em> dentro de Ajustes.</p>
+        </li>
+        <li class="step-card step-card-wide">
+          <span class="step-num">05</span>
+          <h3>Si la consola se cuelga o se apaga (Kernel Panic)</h3>
+          <p>Es normal que pueda ocurrir de forma ocasional con WebKit. Reinicia la PS4 con normalidad, vuelve a abrir <strong>pstools.daniruiz.com/ps4-webkit/</strong> y repite. Si falla 2 o 3 veces seguidas, prueba otro host compatible con tu versión.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Sección FAQ -->
+    <section id="faq" class="section-block" aria-labelledby="faq-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="faq-heading">Preguntas frecuentes</h2>
+          <p class="section-desc">Soluciones rápidas para los avisos más habituales en PS4.</p>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Me sale «No hay suficiente memoria libre del sistema»</summary>
+          <p>Es parte normal del funcionamiento del exploit WebKit en PS4. Pulsa <strong>OK</strong> o <strong>×</strong> y espera unos segundos; si se cierra la página, limpia cookies/datos de sitios web desde <strong>OPTIONS → Configuración</strong> e inténtalo de nuevo.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Tengo que repetir el proceso cada vez que enciendo la PS4?</summary>
+          <p>El exploit es temporal (vive en la memoria RAM). Si apagas completamente la consola deberás lanzarlo otra vez. Para evitarlo, puedes usar el <strong>Modo Reposo</strong> (<em>Ajustes → Ajustes de ahorro de energía → Establecer funciones disponibles en modo de reposo → Mantener suspendida la aplicación</em>).</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cuál es la diferencia entre los hosts normales y los de PS4 Pro?</summary>
+          <p>Los hosts etiquetados como <strong>PS4 PRO</strong> (B33 GoldHEN y Sploit-Arch) llevan compilaciones pensadas específicamente para consolas PS4 Pro (serie CUH-7000). Si tienes una PS4 Fat o Slim, utiliza los hosts estándar como <strong>GamerReady</strong>, <strong>GamerHack</strong>, <strong>WebKitty</strong> o <strong>Mansoor0x</strong>.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cómo guardo esta página para entrar rápido desde el mando?</summary>
+          <p>En el navegador de tu PS4, pulsa el botón <strong>OPTIONS</strong> y elige <strong>Añadir a marcadores</strong>. Así no tendrás que volver a escribir la dirección tras cada reinicio.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Créditos -->
+    <section class="section-block credits-panel" aria-labelledby="credits-heading">
+      <div class="credits-top">
+        <div>
+          <h2 id="credits-heading">Créditos y fuente del directorio</h2>
+          <p>Este panel organiza enlaces externos mantenidos por sus autores. No existe afiliación con Sony ni PlayStation. Utiliza los recursos únicamente en consolas propias o autorizadas.</p>
+        </div>
+        <div class="credits-links">
+          <a href="https://www.youtube.com/@danibeas3" target="_blank" rel="noopener noreferrer" class="credit-btn credit-btn-yt">DR Tutoriales (YouTube) ↗</a>
+          <a href="https://nxvtools.novaxverse.workers.dev/" target="_blank" rel="noopener noreferrer" class="credit-btn">Fuente: NovaXVerse ↗</a>
+          <a href="https://www.youtube.com/@novax_verse" target="_blank" rel="noopener noreferrer" class="credit-btn">YouTube NovaXVerse ↗</a>
+          <a href="https://x.com/NovaXverse" target="_blank" rel="noopener noreferrer" class="credit-btn">X @NovaXverse ↗</a>
+          <a href="https://ko-fi.com/novaxverse" target="_blank" rel="noopener noreferrer" class="credit-btn">Ko-fi NovaXVerse ↗</a>
+        </div>
+      </div>
+
+      <p class="credits-sub">Máxima gratitud a todos los desarrolladores y colaboradores de la Scene de PS4:</p>
+      <div id="credits-chips" class="credits-chips"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>psTools · PS4 WebKit Central</strong> · DR Tutoriales © 2026</span>
+      <a href="../index.html" class="footer-back">← Volver a la lanzadera psTools</a>
+    </div>
+  </footer>
+
+  <script src="hosts-data.js"></script>
+  <script src="ps4.js"></script>
+</body>
+</html>

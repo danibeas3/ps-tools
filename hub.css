@@ -1,0 +1,1086 @@
+/* ==========================================================================
+   psTools — PlayStation XMB / PS4 Cobalt-Obsidian Design System
+   CSS progresivo compatible con WebKit de PS4 y navegadores modernos
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+  --bg-deep: #040814;
+  --bg-mid: #081226;
+  --surface: #0d1a33;
+  --surface-elevated: #122447;
+  --line: #233c69;
+  --line-bright: #3b6bb0;
+  --ps-blue: #0070d1;
+  --ps-blue-bright: #1c92ff;
+  --ps-cyan: #38e8ff;
+  --goldhen: #ffb800;
+  --ps-violet: #8b7bff;
+  --ps-green: #2ee69f;
+  --ps-pink: #ff6ea8;
+  --ink: #f1f6ff;
+  --ink-secondary: #b8c9e3;
+  --ink-muted: #93abc9;
+  --font-display: 'Chakra Petch', 'Segoe UI', Arial, sans-serif;
+  --font-sans: 'Exo 2', 'Segoe UI', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #040814;
+  scroll-behavior: smooth;
+  scrollbar-color: #1c92ff #081226;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Exo 2', 'Segoe UI', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #f1f6ff;
+  background-color: #040814;
+  background-image:
+    radial-gradient(900px 480px at 14% -8%, rgba(0, 112, 209, 0.32), transparent 68%),
+    radial-gradient(760px 420px at 88% 8%, rgba(56, 232, 255, 0.16), transparent 66%),
+    linear-gradient(180deg, #040814 0%, #071329 52%, #040814 100%);
+  overflow-x: hidden;
+  caret-color: #38e8ff;
+}
+
+::-moz-selection {
+  background: #0070d1;
+  color: #ffffff;
+}
+
+::selection {
+  background: #0070d1;
+  color: #ffffff;
+}
+
+a {
+  color: inherit;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+.visually-hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+  clip: rect(0, 0, 0, 0);
+}
+
+.skip-link {
+  position: absolute;
+  top: -120px;
+  left: 16px;
+  z-index: 200;
+  padding: 12px 18px;
+  background: #0070d1;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 8px;
+  border: 2px solid #38e8ff;
+}
+
+.skip-link:focus {
+  top: 16px;
+  outline: 3px solid #38e8ff;
+  outline-offset: 2px;
+}
+
+:focus {
+  outline: 3px solid #38e8ff;
+  outline-offset: 3px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 3px solid #38e8ff;
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Fondo XMB Canvas + Barra de Luz PS4
+   ========================================================================== */
+
+.xmb-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.ambient-aurora {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 420px;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 68% 80% at 50% 0%, rgba(0, 112, 209, 0.24), transparent 72%);
+}
+
+.fx-paused .xmb-canvas {
+  opacity: 0.18;
+}
+
+.ps-lightbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 60;
+  background: #0b2447;
+  overflow: hidden;
+}
+
+.ps-lightbar-beam {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #0070d1 0%, #38e8ff 42%, #0070d1 72%, #1c92ff 100%);
+  box-shadow: 0 2px 14px rgba(56, 232, 255, 0.6);
+  -webkit-animation: lightbarPulse 5.5s ease-in-out infinite;
+  animation: lightbarPulse 5.5s ease-in-out infinite;
+}
+
+@-webkit-keyframes lightbarPulse {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
+
+@keyframes lightbarPulse {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: 94%;
+  max-width: 1180px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ==========================================================================
+   Cabecera
+   ========================================================================== */
+
+.hub-header {
+  position: sticky;
+  top: 4px;
+  z-index: 50;
+  background: #061024;
+  background: rgba(6, 16, 36, 0.88);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #233c69;
+}
+
+.header-inner {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.brand {
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-align-items: center;
+  align-items: center;
+  text-decoration: none;
+  margin-right: 16px;
+}
+
+.brand-mark {
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  margin-right: 12px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 112, 209, 0.35);
+}
+
+.brand-text {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.brand-title {
+  font-family: 'Chakra Petch', 'Segoe UI', Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #f1f6ff;
+}
+
+.brand-accent {
+  color: #38e8ff;
+}
+
+.brand-sub {
+  margin-top: 2px;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #93abc9;
+}
+
+.header-actions {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+}
+
+.hdr-link,
+.tool-toggle {
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-align-items: center;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  margin: 4px 0 4px 8px;
+  font-family: 'Exo 2', 'Segoe UI', Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #f1f6ff;
+  text-decoration: none;
+  background: #0d1a33;
+  border: 1px solid #2b4a80;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.hdr-link svg,
+.tool-toggle svg {
+  margin-right: 7px;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}
+
+.hdr-link:hover,
+.tool-toggle:hover {
+  background: #142a52;
+  border-color: #38e8ff;
+}
+
+.hdr-link-quiet {
+  color: #b8c9e3;
+}
+
+.tool-toggle[aria-pressed="true"] {
+  border-color: #1c92ff;
+  background: #102750;
+}
+
+.tool-toggle[aria-pressed="false"] {
+  color: #93abc9;
+  opacity: 0.85;
+}
+
+#sound-toggle[aria-pressed="true"] .sfx-off,
+#sound-toggle[aria-pressed="false"] .sfx-on {
+  display: none;
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+
+.hub-main {
+  padding-top: 38px;
+  padding-bottom: 56px;
+}
+
+.hero-stage {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  margin-bottom: 34px;
+}
+
+.hero-copy {
+  -webkit-flex: 1 1 520px;
+  flex: 1 1 520px;
+  padding-right: 28px;
+  margin-bottom: 20px;
+}
+
+.hero-copy h1 {
+  margin: 0 0 14px;
+  font-family: 'Chakra Petch', 'Segoe UI', Arial, sans-serif;
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: #f1f6ff;
+}
+
+.hero-lead {
+  margin: 0 0 18px;
+  max-width: 62ch;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #b8c9e3;
+}
+
+.hero-lead strong {
+  color: #f1f6ff;
+}
+
+.ps-symbols {
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-align-items: center;
+  align-items: center;
+  padding: 6px 14px;
+  background: rgba(13, 26, 51, 0.85);
+  border: 1px solid #233c69;
+  border-radius: 999px;
+}
+
+.sym {
+  font-size: 16px;
+  font-weight: 700;
+  margin-right: 10px;
+  line-height: 1;
+}
+
+.sym-tri { color: #2ee69f; }
+.sym-cir { color: #ff6ea8; }
+.sym-cro { color: #5eb0ff; }
+.sym-squ { color: #c7a6ff; }
+
+.ps-symbols-note {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 13px;
+  font-weight: 500;
+  color: #b8c9e3;
+  padding-left: 6px;
+  border-left: 1px solid #2b4a80;
+}
+
+.console-panel {
+  -webkit-flex: 0 1 390px;
+  flex: 0 1 390px;
+  width: 100%;
+  background: #0a1730;
+  background: linear-gradient(155deg, rgba(16, 34, 68, 0.94) 0%, rgba(8, 18, 38, 0.96) 100%);
+  border: 1px solid #2c528e;
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.7);
+}
+
+.console-panel-head {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(147, 171, 201, 0.22);
+}
+
+.status-led {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: #38e8ff;
+  box-shadow: 0 0 10px rgba(56, 232, 255, 0.85);
+}
+
+.status-led.is-ps4 {
+  background: #2ee69f;
+  box-shadow: 0 0 10px rgba(46, 230, 159, 0.85);
+}
+
+.status-label {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #38e8ff;
+}
+
+.console-stats {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  margin: 0;
+}
+
+.stat-item {
+  -webkit-flex: 1 1 33%;
+  flex: 1 1 33%;
+  padding-right: 10px;
+  margin-bottom: 6px;
+}
+
+.console-stats dt {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #93abc9;
+}
+
+.console-stats dd {
+  margin: 4px 0 0;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: #f1f6ff;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Barra de búsqueda y filtros
+   ========================================================================== */
+
+.shelf-toolbar {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.search-wrap {
+  position: relative;
+  -webkit-flex: 1 1 320px;
+  flex: 1 1 320px;
+  margin-right: 16px;
+  margin-bottom: 12px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  margin-top: -9px;
+  color: #93abc9;
+  pointer-events: none;
+}
+
+#tool-search {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 46px 12px 44px;
+  font-family: 'Exo 2', 'Segoe UI', Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #f1f6ff;
+  background: #0b1831;
+  border: 1px solid #355a96;
+  border-radius: 12px;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+#tool-search::-webkit-input-placeholder {
+  color: #93abc9;
+}
+
+#tool-search::-moz-placeholder {
+  color: #93abc9;
+}
+
+#tool-search::placeholder {
+  color: #93abc9;
+}
+
+#tool-search:focus {
+  background: #102242;
+  border-color: #38e8ff;
+}
+
+.search-kbd {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  margin-top: -12px;
+  padding: 2px 8px;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: #b8c9e3;
+  background: #162a4f;
+  border: 1px solid #355a96;
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.console-filters {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.filter-pill {
+  min-height: 46px;
+  padding: 10px 16px;
+  margin: 0 8px 6px 0;
+  font-family: 'Exo 2', 'Segoe UI', Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #d6e4f7;
+  background: #0d1a33;
+  border: 1px solid #2b4a80;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.filter-pill:hover {
+  background: #162c54;
+  border-color: #38e8ff;
+}
+
+.filter-pill.is-active {
+  background: #0070d1;
+  border-color: #38e8ff;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Grid de herramientas (estilo discos / paneles PS4)
+   ========================================================================== */
+
+.tools-grid {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  margin: 0 -10px;
+}
+
+@supports (display: grid) {
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    grid-gap: 22px;
+    gap: 22px;
+    margin: 0;
+  }
+}
+
+.tool-tile {
+  position: relative;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  width: 31%;
+  margin: 0 1% 20px;
+  background: #0c1932;
+  background: linear-gradient(170deg, #102142 0%, #09152b 100%);
+  border: 1px solid #2a487b;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 18px 38px -18px rgba(0, 0, 0, 0.85);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.24s ease;
+}
+
+@supports (display: grid) {
+  .tool-tile {
+    width: auto;
+    margin: 0;
+  }
+}
+
+/* Destello holográfico diagonal al pasar o enfocar */
+.tool-tile::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -80%;
+  width: 55%;
+  height: 220%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(160, 232, 255, 0.14), transparent);
+  -webkit-transform: rotate(22deg);
+  transform: rotate(22deg);
+  transition: left 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tool-tile:hover::after,
+.tool-tile:focus-within::after {
+  left: 145%;
+}
+
+.tool-tile:hover,
+.tool-tile:focus-within {
+  border-color: #38e8ff;
+  -webkit-transform: translateY(-4px);
+  transform: translateY(-4px);
+  box-shadow: 0 22px 44px -16px rgba(0, 82, 168, 0.55);
+}
+
+.tool-tile.is-upcoming {
+  border-style: dashed;
+  border-color: #2f456e;
+  background: linear-gradient(170deg, #0b162c 0%, #071021 100%);
+}
+
+.tile-art {
+  position: relative;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  min-height: 146px;
+  padding: 20px 20px 18px;
+  border-bottom: 1px solid #223b66;
+}
+
+.tile-art-ps4 {
+  background: linear-gradient(135deg, #003e80 0%, #0066bf 58%, #07224d 100%);
+}
+
+.tile-art-ps3 {
+  background: linear-gradient(135deg, #161d3a 0%, #27325e 100%);
+}
+
+.tile-art-vita {
+  background: linear-gradient(135deg, #122b3d 0%, #1d3c59 100%);
+}
+
+.tile-slot-tag {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  padding: 3px 9px;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #f1f6ff;
+  background: rgba(4, 8, 20, 0.55);
+  border: 1px solid rgba(184, 201, 227, 0.35);
+  border-radius: 6px;
+}
+
+.tile-svg-wrap {
+  margin-left: auto;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+}
+
+.tile-body {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  padding: 20px 22px 22px;
+}
+
+.tile-meta {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.console-tag {
+  padding: 4px 10px;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: #d6e9ff;
+  background: #162a4f;
+  border-radius: 6px;
+  margin-right: 6px;
+}
+
+.status-badge {
+  padding: 4px 10px;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 999px;
+}
+
+.status-ready {
+  color: #041d14;
+  background: #2ee69f;
+}
+
+.status-soon {
+  color: #ffdd85;
+  background: rgba(255, 184, 0, 0.16);
+  border: 1px solid rgba(255, 184, 0, 0.45);
+}
+
+.tile-title {
+  margin: 0 0 8px;
+  font-family: 'Chakra Petch', 'Segoe UI', Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.18;
+  color: #f1f6ff;
+}
+
+.tile-desc {
+  margin: 0 0 16px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #b8c9e3;
+}
+
+.tile-features {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+}
+
+.tile-features li {
+  margin: 0 6px 6px 0;
+  padding: 4px 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #c8daf4;
+  background: rgba(28, 52, 94, 0.55);
+  border: 1px solid rgba(112, 152, 212, 0.28);
+  border-radius: 6px;
+}
+
+.tile-footer {
+  margin-top: auto;
+}
+
+.launch-link {
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 18px;
+  font-family: 'Exo 2', 'Segoe UI', Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+  background: #0070d1;
+  border: 1px solid #38e8ff;
+  border-radius: 10px;
+  transition: background-color 0.16s ease, transform 0.12s ease;
+}
+
+.launch-link svg {
+  margin-left: 8px;
+}
+
+.launch-link:hover {
+  background: #0b84ea;
+}
+
+.launch-link:active {
+  -webkit-transform: translateY(1px);
+  transform: translateY(1px);
+}
+
+.launch-disabled {
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: #9eb3d1;
+  background: #10203b;
+  border: 1px dashed #35548a;
+  border-radius: 10px;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 34px 22px;
+  text-align: center;
+  font-size: 16px;
+  color: #b8c9e3;
+  background: #0c1932;
+  border: 1px dashed #385e99;
+  border-radius: 14px;
+}
+
+/* ==========================================================================
+   Banner directo PS4
+   ========================================================================== */
+
+.quick-banner {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  margin-top: 34px;
+  padding: 24px 28px;
+  background: linear-gradient(125deg, #0d254d 0%, #091833 100%);
+  border: 1px solid #2c5b9e;
+  border-radius: 16px;
+  box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.75);
+}
+
+.quick-banner-copy {
+  -webkit-flex: 1 1 420px;
+  flex: 1 1 420px;
+  padding-right: 20px;
+  margin-bottom: 12px;
+}
+
+.quick-banner h2 {
+  margin: 0 0 6px;
+  font-family: 'Chakra Petch', 'Segoe UI', Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #f1f6ff;
+}
+
+.quick-banner p {
+  margin: 0;
+  font-size: 16px;
+  color: #c2d6f0;
+}
+
+.quick-banner strong {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 15px;
+  color: #38e8ff;
+}
+
+.quick-banner-btn {
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-align-items: center;
+  align-items: center;
+  min-height: 50px;
+  padding: 12px 22px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #031224;
+  text-decoration: none;
+  background: #38e8ff;
+  border-radius: 10px;
+  transition: background-color 0.16s ease, transform 0.12s ease;
+}
+
+.quick-banner-btn svg {
+  margin-left: 8px;
+}
+
+.quick-banner-btn:hover {
+  background: #73f0ff;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.hub-footer {
+  position: relative;
+  z-index: 2;
+  background: #050c1b;
+  border-top: 1px solid #1f355c;
+  padding-top: 24px;
+  padding-bottom: 28px;
+}
+
+.footer-inner p {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: #b8c9e3;
+}
+
+.footer-inner strong {
+  color: #f1f6ff;
+}
+
+.footer-sub {
+  font-size: 13px;
+  color: #93abc9;
+}
+
+/* ==========================================================================
+   Responsive & Preferencias del sistema
+   ========================================================================== */
+
+@media (max-width: 860px) {
+  .hero-copy {
+    padding-right: 0;
+  }
+
+  .hero-copy h1 {
+    font-size: 36px;
+  }
+
+  .console-panel {
+    -webkit-flex: 1 1 100%;
+    flex: 1 1 100%;
+  }
+
+  .search-wrap {
+    margin-right: 0;
+    -webkit-flex: 1 1 100%;
+    flex: 1 1 100%;
+  }
+
+  .tool-tile {
+    width: 48%;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-copy h1 {
+    font-size: 30px;
+  }
+
+  .hdr-link-quiet {
+    display: none;
+  }
+
+  .tool-tile {
+    width: 98%;
+  }
+
+  .stat-item {
+    -webkit-flex: 1 1 100%;
+    flex: 1 1 100%;
+  }
+
+  .quick-banner {
+    padding: 20px;
+  }
+
+  .quick-banner-btn {
+    width: 100%;
+    -webkit-justify-content: center;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ps-lightbar-beam {
+    -webkit-animation: none;
+    animation: none;
+  }
+
+  .tool-tile,
+  .tool-tile::after,
+  .hdr-link,
+  .tool-toggle,
+  .filter-pill,
+  .launch-link {
+    transition: none;
+  }
+
+  .tool-tile:hover,
+  .tool-tile:focus-within {
+    -webkit-transform: none;
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .hub-header,
+  .console-panel,
+  .tool-tile,
+  .quick-banner,
+  .filter-pill,
+  .hdr-link,
+  .tool-toggle,
+  .launch-link,
+  .quick-banner-btn {
+    border: 2px solid ButtonText;
+  }
+
+  .xmb-canvas,
+  .ambient-aurora,
+  .tool-tile::after {
+    display: none;
+  }
+}

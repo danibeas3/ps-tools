@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>psTools — Central PlayStation de herramientas web</title>
+  <meta name="description" content="Lanzadera personal de utilidades web para consolas PlayStation: PS4 WebKit Central con hosts GoldHEN actualizados, guía DNS y compatibilidad real con el navegador de PS4.">
+  <meta name="theme-color" content="#0070d1">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230070d1'/%3E%3Cpath d='M18 46V18h14a10 10 0 0 1 0 20h-8v8h-6zm6-14h8a4 4 0 0 0 0-8h-8v8z' fill='%23ffffff'/%3E%3Ccircle cx='46' cy='42' r='4' fill='%2338e8ff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Exo+2:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="hub.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar a las herramientas</a>
+
+  <canvas id="xmb-canvas" class="xmb-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-aurora" aria-hidden="true"></div>
+  <div class="ps-lightbar" aria-hidden="true"><span class="ps-lightbar-beam"></span></div>
+
+  <header class="hub-header">
+    <div class="container header-inner">
+      <a href="#main-content" class="brand" aria-label="psTools, inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
+            <rect x="2" y="2" width="36" height="36" rx="10" fill="#0070d1"/>
+            <path d="M12 28V12h8.5c3.6 0 6.5 2.6 6.5 6s-2.9 6-6.5 6H16.5v4H12zm4.5-8h3.8c1.3 0 2.2-.9 2.2-2s-.9-2-2.2-2h-3.8v4z" fill="#f1f6ff"/>
+            <circle cx="29" cy="27" r="3" fill="#38e8ff"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">ps<span class="brand-accent">Tools</span></span>
+          <span class="brand-sub">CENTRAL PLAYSTATION</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <a href="https://www.youtube.com/@danibeas3" target="_blank" rel="noopener noreferrer" class="hdr-link">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.5 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+          </svg>
+          <span>DR Tutoriales</span>
+        </a>
+        <a href="https://daniruiz.com/" class="hdr-link hdr-link-quiet">daniruiz.com</a>
+        <button type="button" id="fx-toggle" class="tool-toggle" aria-pressed="true" title="Activar o pausar ondas XMB animadas">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M2 12c2.5-5 5-5 7.5 0s5 5 7.5 0 3.5-3 5 0"/>
+            <path d="M2 17c2.5-3.5 5-3.5 7.5 0s5 3.5 7.5 0 3.5-2 5 0" opacity="0.55"/>
+          </svg>
+          <span>Efectos</span>
+        </button>
+        <button type="button" id="sound-toggle" class="tool-toggle" aria-pressed="true" title="Activar o silenciar sonidos estilo XMB">
+          <svg class="sfx-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+            <path d="M19 5a9 9 0 0 1 0 14"/>
+          </svg>
+          <svg class="sfx-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <path d="M22 9l-6 6M16 9l6 6"/>
+          </svg>
+          <span>SFX</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container hub-main">
+    <section class="hero-stage">
+      <div class="hero-copy">
+        <h1 tabindex="-1">Tu central de herramientas para PlayStation</h1>
+        <p class="hero-lead">
+          Utilidades rápidas, limpias y listas para usar desde PC, móvil o directamente en el navegador integrado de tu <strong>PlayStation 4</strong>.
+        </p>
+        <div class="ps-symbols" aria-hidden="true">
+          <span class="sym sym-tri">△</span>
+          <span class="sym sym-cir">○</span>
+          <span class="sym sym-cro">×</span>
+          <span class="sym sym-squ">□</span>
+          <span class="ps-symbols-note">pstools.daniruiz.com</span>
+        </div>
+      </div>
+
+      <aside class="console-panel" aria-label="Estado del sistema">
+        <div class="console-panel-head">
+          <span class="status-led" id="status-led" aria-hidden="true"></span>
+          <span class="status-label" id="status-label">SISTEMA LISTO</span>
+        </div>
+        <dl class="console-stats">
+          <div class="stat-item">
+            <dt>Activas</dt>
+            <dd id="stat-active">1</dd>
+          </div>
+          <div class="stat-item">
+            <dt>Consolas</dt>
+            <dd>PS4 · PS3 · Vita · PSP</dd>
+          </div>
+          <div class="stat-item">
+            <dt>Navegador</dt>
+            <dd id="stat-browser">Compatible PS4</dd>
+          </div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="launcher-section" aria-labelledby="catalog-heading">
+      <div class="shelf-toolbar">
+        <h2 id="catalog-heading" class="visually-hidden">Catálogo de herramientas PlayStation</h2>
+
+        <div class="search-wrap" role="search">
+          <label for="tool-search" class="visually-hidden">Buscar herramienta o consola</label>
+          <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5"/>
+          </svg>
+          <input
+            type="search"
+            id="tool-search"
+            placeholder="Buscar herramienta (ej. PS4, WebKit, GoldHEN, PS3...)"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+          >
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        </div>
+
+        <div class="console-filters" role="group" aria-label="Filtrar por consola">
+          <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">Todas</button>
+          <button type="button" class="filter-pill" data-filter="ps4" aria-pressed="false">PlayStation 4</button>
+          <button type="button" class="filter-pill" data-filter="classic" aria-pressed="false">PS3 / Vita / PSP</button>
+          <button type="button" class="filter-pill" data-filter="upcoming" aria-pressed="false">Próximamente</button>
+        </div>
+      </div>
+
+      <div id="tools-grid" class="tools-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="quick-banner" aria-labelledby="ps4-direct-title">
+      <div class="quick-banner-copy">
+        <h2 id="ps4-direct-title">¿Entras desde tu PlayStation 4?</h2>
+        <p>Guarda <strong>pstools.daniruiz.com/ps4-webkit/</strong> en los marcadores del navegador de la consola para acceder en un toque.</p>
+      </div>
+      <a href="ps4-webkit/index.html" class="quick-banner-btn">
+        <span>Abrir PS4 WebKit Central</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6"/>
+        </svg>
+      </a>
+    </section>
+  </main>
+
+  <footer class="hub-footer">
+    <div class="container footer-inner">
+      <p><strong>psTools</strong> · DR Tutoriales · Colección de utilidades y guías web para PlayStation.</p>
+      <p class="footer-sub">Sin afiliación con Sony Interactive Entertainment ni PlayStation. Usa los recursos únicamente en equipos propios o autorizados.</p>
+    </div>
+  </footer>
+
+  <script src="tools-registry.js"></script>
+  <script src="hub.js"></script>
+</body>
+</html>
